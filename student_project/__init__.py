@@ -7,4 +7,8 @@ from .student_project import (
     train_gb_pipeline,
     DecisionTree,
     RandomForest,
+    train_stacking_classifier,
+    evaluate_stacking_classifier,
+    OnlineStudentRiskClassifier,
+    simulate_online_learning,
 )
