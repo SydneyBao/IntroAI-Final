@@ -11,7 +11,7 @@ df = load_data("datasets/student-mat.csv")
 df["at_risk"] = (df["G3"] < 10).astype(int)
 
 #splitting data into training and testing sets
-train_df, test_df = train_test_split(df, test_size=0.2, random_state=42, stratify=df["G3"] < 10)
+train_df, test_df = train_test_split(df, test_size=0.3, random_state=42, stratify=df["G3"] < 10)
 
 #separating features and target
 X_train = train_df.drop(columns=["G1","G2","G3", "at_risk"])

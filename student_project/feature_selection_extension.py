@@ -2,7 +2,7 @@
 
 from student_project import load_data, preprocess_data, train_gb_pipeline
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import f1_score, roc_auc_score
+from sklearn.metrics import f1_score, roc_auc_score, accuracy_score
 from sklearn.base import clone
 
 df = load_data("datasets/student-mat.csv")
@@ -10,7 +10,7 @@ df = load_data("datasets/student-mat.csv")
 df["at_risk"] = (df["G3"] < 10).astype(int)
 
 #splitting data into training and testing sets
-train_df, test_df = train_test_split(df, test_size=0.2, random_state=42, stratify=df["G3"] < 10)
+train_df, test_df = train_test_split(df, test_size=0.3, random_state=42, stratify=df["G3"] < 10)
 
 #separating features and target
 X_train = train_df.drop(columns=["G1","G2","G3", "at_risk"])
@@ -66,3 +66,5 @@ gb_selected_probabilities = gb_selected.predict_proba(X_test_selected)[:, 1]
 
 print("gb with selected features F1 Score:", f1_score(y_test, gb_selected_pred))
 print("gb with selected features ROC AUC:", roc_auc_score(y_test, gb_selected_probabilities))
+print("gb accuracy:", accuracy_score(y_test, gb_pred))
+print("gb with selected features Accuracy:", accuracy_score(y_test, gb_selected_pred))
